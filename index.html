@@ -1,0 +1,290 @@
+!
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    :root {
+        --sky-top: #1892bb;
+        --sky-bottom: #f3a683;
+        --mountain: #2c3e50;
+        --cat-color: #0a0a0a;
+        --wood: #2c1d12;
+
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #851212;
+        font-family: sans-serif;
+    }
+
+    /* Рама окна */
+    .window-frame {
+        position: relative;
+        width: 450px;
+        height: 600px;
+        background: linear-gradient(var(--sky-top), var(--sky-bottom));
+        border: 18px solid var(--wood);
+        border-bottom: 30px solid #1a110a;
+        /* Подоконник */
+        box-shadow: 0 0 100px rgba(243, 166, 131, 0.2), inset 0 0 50px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        transition: background 5s ease;
+    }
+
+    .window-cross {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .window-cross::before {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 100%;
+        background: var(--wood);
+        opacity: 0.8;
+    }
+
+    .window-cross::after {
+        content: '';
+        position: absolute;
+        height: 10px;
+        width: 100%;
+        background: var(--wood);
+        top: 30%;
+        opacity: 0.8;
+    }
+
+    /* Горы */
+    .mountains {
+        position: absolute;
+        bottom: 60px;
+        width: 120%;
+        height: 200px;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .mtn {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--mountain);
+        transform: rotate(45deg);
+        border-radius: 20px;
+        bottom: -180px;
+    }
+
+    .mtn-1 {
+        left: -100px;
+        background: #16652b;
+        z-index: 2;
+    }
+
+    .mtn-2 {
+        left: 100px;
+        background: #215c1f;
+        scale: 1.2;
+        z-index: 1;
+    }
+
+    /* дерево */
+    .tree {
+        position: absolute;
+        bottom: 65px;
+        right: 40px;
+        width: 40px;
+        height: 180px;
+        background: linear-gradient(to top, #0d1a0a, #1a3314);
+        border-radius: 50% 50% 20% 20%;
+        filter: blur(1px);
+    }
+
+    /* КОТ  */
+    .cat-vibe {
+        position: absolute;
+        bottom: -5px;
+        right: 60px;
+        z-index: 10;
+        filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.8));
+    }
+
+    .cat-body {
+        width: 75px;
+        height: 110px;
+        background: var(--cat-color);
+        border-radius: 50% 50% 30% 30%;
+        position: relative;
+    }
+
+    .cat-head {
+        width: 50px;
+        height: 45px;
+        background: var(--cat-color);
+        border-radius: 50%;
+        position: absolute;
+        top: -30px;
+        left: 12px;
+    }
+
+    .ear {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 20px solid var(--cat-color);
+        top: -12px;
+    }
+
+    .ear.left {
+        left: 2px;
+        transform: rotate(-15deg);
+    }
+
+    .ear.right {
+        right: 2px;
+        transform: rotate(15deg);
+    }
+
+    .tail {
+        position: absolute;
+        width: 80px;
+        height: 15px;
+        background: var(--cat-color);
+        bottom: 10px;
+        right: -40px;
+        border-radius: 20px;
+        transform-origin: left;
+        animation: tail-move 4s infinite ease-in-out;
+    }
+
+
+
+    /* Атмосферный свет*/
+    .glow {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 100px;
+
+        z-index: 6;
+    }
+
+    .sun {
+        width: 120px;
+        height: 120px;
+        background: #ffdb33;
+        border-radius: 50%;
+        position: relative;
+        top: 45%;
+        left: -30%;
+        transition: all 3s ease;
+    }
+
+    .sun1 {
+        width: 120px;
+        height: 120px;
+        background: #e3e3d8;
+        border-radius: 50%;
+        position: relative;
+        top: 10%;
+        left: 100%;
+        transition: all 3s ease;
+    }
+
+
+    .simple-cloud3 {
+        position: relative;
+        top: 50px;
+        left: 500px;
+        width: 120px;
+        height: 120px;
+        background: rgb(255, 255, 255);
+        border-radius: 50%;
+        box-shadow:
+            60px -30px 0 -10px rgb(255, 255, 255),
+            90px 0 0 -5px rgb(255, 255, 255),
+            40px 30px 0 -10px rgb(255, 255, 255),
+            -30px 10px 0 -10px rgb(255, 254, 254);
+    }
+</style>
+</head>
+
+<body>
+
+    <div class="window-frame">
+        <div class="glow"></div>
+        <div class="window-cross"></div>
+
+        <div class="mountains">
+            <div class="mtn mtn-2"></div>
+            <div class="mtn mtn-1"></div>
+        </div>
+
+        <div class="tree"></div>
+        <div class="simple-cloud3"></div>
+        <div class="sun"></div>
+
+        <div class="sun1"></div>
+        <div class="cat-vibe">
+            <div class="cat-head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+            </div>
+            <div class="cat-body">
+                <div class="tail"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <div class="btn-group" role="group" aria-label="Basic outlined example">
+        <button onclick="dusk1()" class="btn btn-outline-primary">
+            Dusk
+        </button>
+        <button onclick="day1()" class="btn btn-outline-primary">
+            Day
+        </button>
+        <button onclick="sunset1()" class="btn btn-outline-primary">
+            Sunset
+        </button>
+        <button onclick="night1()" class="btn btn-outline-primary">
+            Night
+        </button>
+    </div>
+</body>
+
+</html>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="script.js"></script>
